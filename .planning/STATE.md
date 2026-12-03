@@ -1,12 +1,12 @@
 ---
 gsd_state_version: '1.0'
-status: planning
+status: active
 progress:
   total_phases: 3
-  completed_phases: 0
+  completed_phases: 1
   total_plans: 6
-  completed_plans: 0
-  percent: 0
+  completed_plans: 2
+  percent: 33
 ---
 
 # Project State
@@ -16,16 +16,16 @@ progress:
 See: .planning/PROJECT.md (updated 2026-12-03)
 
 **Core value:** Users can discover movies and TV shows, watch official trailers in-app, and track a persistent personal watchlist through a clean, ad-free dark-mode interface without ever exposing `TMDB_API_KEY` to the browser.
-**Current focus:** Phase 1 — Backend API Proxy & Resilience (awaiting plan approval / `/gsd-discuss-phase 1`)
+**Current focus:** Phase 1 complete (awaiting user `TMDB_API_KEY` verification) → Phase 2 next
 
 ## Current Position
 
-Phase: 1 of 3 (Backend API Proxy & Resilience)
-Plan: 0 of 2 in current phase
-Status: Ready to plan (proposed 3-phase roadmap awaiting user review)
-Last activity: 2026-12-03 — Initialized Git repo, `.gitignore`, `.planning/` artifacts, and spec edge-case review
+Phase: 1 of 3 (Backend API Proxy & Resilience) — Complete
+Plan: 2 of 2 in current phase
+Status: Awaiting live TMDB_API_KEY verification before Phase 2
+Last activity: 2026-12-03 — Implemented FastAPI backend proxy, 7 passing pytest tests, and Vite dark-mode frontend scaffold
 
-Progress: [░░░░░░░░░░] 0%
+Progress: [███░░░░░░░] 33%
 
 ## Performance Metrics
 

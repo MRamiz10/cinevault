@@ -6,7 +6,7 @@ CineVault will be delivered in 3 focused phases: first establishing a secure, re
 
 ## Phases
 
-- [ ] **Phase 1: Backend API Proxy & Resilience** - FastAPI proxy to TMDB with CORS, unified Movie/TV normalization, trailer selection, and clean error handling
+- [x] **Phase 1: Backend API Proxy & Resilience** - FastAPI proxy to TMDB with CORS, unified Movie/TV normalization, trailer selection, and clean error handling
 - [ ] **Phase 2: Frontend Discovery, Search & Detail Modal** - React + Vite + Tailwind dark-mode UI, Hero Banner, genre-filtered browse grids, debounced search, and YouTube trailer modal
 - [ ] **Phase 3: Watchlist Persistence, Polish & E2E Verification** - `localStorage` watchlist with To Watch / Watched filters, `/hallmark` visual audit, and full `SPEC.md` acceptance verification
 
@@ -23,8 +23,8 @@ CineVault will be delivered in 3 focused phases: first establishing a secure, re
 **Plans**: TBD
 
 Plans:
-- [ ] 01-01: Backend project setup, settings/CORS config, shared `httpx.AsyncClient`, and unified Pydantic schemas
-- [ ] 01-02: Trending, Discover (Movie/TV genre mapping), Search, and Details + Trailer endpoints with error handling & unit tests
+- [x] 01-01: Backend project setup, settings/CORS config, shared `httpx.AsyncClient`, and unified Pydantic schemas
+- [x] 01-02: Trending, Discover (Movie/TV genre mapping), Search, and Details + Trailer endpoints with error handling & unit tests
 
 ### Phase 2: Frontend Discovery, Search & Detail Modal
 **Goal**: Deliver the dark-mode CineVault discovery interface in `/frontend` with strict separation of `api.ts`, modular `<200`-line components, debounced search, and graceful missing-media fallbacks.
@@ -60,6 +60,6 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Backend API Proxy & Resilience | 0/2 | Not started | - |
+| 1. Backend API Proxy & Resilience | 2/2 | Complete | 2026-12-03 |
 | 2. Frontend Discovery, Search & Detail Modal | 0/2 | Not started | - |
 | 3. Watchlist Persistence, Polish & E2E Verification | 0/2 | Not started | - |
