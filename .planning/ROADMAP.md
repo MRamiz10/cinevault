@@ -7,7 +7,7 @@ CineVault will be delivered in 3 focused phases: first establishing a secure, re
 ## Phases
 
 - [x] **Phase 1: Backend API Proxy & Resilience** - FastAPI proxy to TMDB with CORS, unified Movie/TV normalization, trailer selection, and clean error handling
-- [ ] **Phase 2: Frontend Discovery, Search & Detail Modal** - React + Vite + Tailwind dark-mode UI, Hero Banner, genre-filtered browse grids, debounced search, and YouTube trailer modal
+- [x] **Phase 2: Frontend Discovery, Search & Detail Modal** - React + Vite + Tailwind dark-mode UI, Hero Banner, genre-filtered browse grids, debounced search, and YouTube trailer modal
 - [ ] **Phase 3: Watchlist Persistence, Polish & E2E Verification** - `localStorage` watchlist with To Watch / Watched filters, `/hallmark` visual audit, and full `SPEC.md` acceptance verification
 
 ## Phase Details
@@ -38,8 +38,8 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 02-01: Vite + React + Tailwind dark-mode scaffold, typed `frontend/src/lib/api.ts`, layout shell, and TMDB footer attribution
-- [ ] 02-02: Hero Banner, Genre Filter Bar, Browse Grids, PosterCard fallbacks, Debounced Search, and Detail Modal + YouTube Player
+- [x] 02-01: Vite + React + Tailwind dark-mode scaffold, typed `frontend/src/lib/api.ts`, layout shell, and TMDB footer attribution
+- [x] 02-02: Hero Banner, Genre Filter Bar, Browse Grids, PosterCard fallbacks, Debounced Search, and Detail Modal + YouTube Player
 
 ### Phase 3: Watchlist Persistence, Polish & E2E Verification
 **Goal**: Deliver persistent `localStorage` Watchlist management, complete `/hallmark` visual audit, and verify all `SPEC.md` acceptance criteria end-to-end.
@@ -61,5 +61,5 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Backend API Proxy & Resilience | 2/2 | Complete | 2026-12-03 |
-| 2. Frontend Discovery, Search & Detail Modal | 0/2 | Not started | - |
+| 2. Frontend Discovery, Search & Detail Modal | 2/2 | Complete | 2026-12-05 |
 | 3. Watchlist Persistence, Polish & E2E Verification | 0/2 | Not started | - |

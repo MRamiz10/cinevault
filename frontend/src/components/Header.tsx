@@ -1,68 +1,79 @@
-import { Film, Search } from "lucide-react";
+import { Film, Search, X } from "lucide-react";
 
 interface HeaderProps {
   activeTab: "browse" | "watchlist";
   onTabChange: (tab: "browse" | "watchlist") => void;
+  searchQuery: string;
+  onSearchChange: (value: string) => void;
 }
 
-export function Header({ activeTab, onTabChange }: HeaderProps) {
+export function Header({
+  activeTab,
+  onTabChange,
+  searchQuery,
+  onSearchChange,
+}: HeaderProps) {
   return (
-    <header
-      className="sticky top-0 z-30 border-b backdrop-blur-md"
-      style={{
-        backgroundColor: "rgba(11, 12, 16, 0.88)",
-        borderColor: "var(--border-subtle)",
-      }}
-    >
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 py-4">
+    <header className="cv-header">
+      <div className="container flex flex-wrap items-center justify-between gap-4 py-3.5">
         <div className="flex items-center gap-6">
-          <a
-            href="/"
-            className="flex items-center gap-2.5 text-xl font-bold tracking-tight"
-            style={{ color: "var(--text-primary)" }}
+          <button
+            type="button"
+            onClick={() => {
+              onSearchChange("");
+              onTabChange("browse");
+            }}
+            className="flex items-center gap-2.5 border-0 bg-transparent p-0 text-left cursor-pointer"
+            style={{ color: "var(--color-ink)" }}
           >
-            <Film className="h-6 w-6" style={{ color: "var(--accent)" }} />
-            <span className="font-display">CineVault</span>
-          </a>
+            <Film
+              className="h-6 w-6 shrink-0"
+              style={{ color: "var(--color-accent)" }}
+              aria-hidden="true"
+            />
+            <span className="font-display text-xl tracking-tight">CineVault</span>
+          </button>
 
-          <nav aria-label="Primary navigation" className="flex items-center gap-1">
-            {(["browse", "watchlist"] as const).map((tab) => {
-              const isActive = activeTab === tab;
-              return (
-                <button
-                  key={tab}
-                  type="button"
-                  onClick={() => onTabChange(tab)}
-                  className="rounded-lg px-3.5 py-2 text-sm font-medium transition-colors duration-150"
-                  style={{
-                    backgroundColor: isActive ? "var(--bg-elevated)" : "transparent",
-                    color: isActive ? "var(--text-primary)" : "var(--text-secondary)",
-                  }}
-                >
-                  {tab === "browse" ? "Browse" : "My Watchlist"}
-                </button>
-              );
-            })}
+          <nav aria-label="Primary navigation" className="flex items-center gap-1.5">
+            {(["browse", "watchlist"] as const).map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                data-active={activeTab === tab}
+                onClick={() => onTabChange(tab)}
+                className="cv-nav-tab"
+              >
+                {tab === "browse" ? "Browse" : "My Watchlist"}
+              </button>
+            ))}
           </nav>
         </div>
 
-        <div className="relative w-full sm:w-72">
+        <div className="relative w-full sm:w-80">
           <Search
-            className="pointer-events-none absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2"
-            style={{ color: "var(--text-muted)" }}
+            className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2"
+            style={{ color: "var(--color-muted)" }}
+            aria-hidden="true"
           />
           <input
             type="search"
-            disabled
+            value={searchQuery}
+            onChange={(e) => onSearchChange(e.target.value)}
             aria-label="Search movies and TV shows"
-            placeholder="Search arrives in Phase 2"
-            className="w-full rounded-lg border py-2 pl-9 pr-3 text-sm opacity-60"
-            style={{
-              backgroundColor: "var(--bg-surface)",
-              borderColor: "var(--border-subtle)",
-              color: "var(--text-primary)",
-            }}
+            placeholder="Search movies and TV shows..."
+            className="cv-search-input"
           />
+          {searchQuery.length > 0 && (
+            <button
+              type="button"
+              onClick={() => onSearchChange("")}
+              aria-label="Clear search"
+              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent cursor-pointer"
+              style={{ color: "var(--color-muted)" }}
+            >
+              <X className="h-4 w-4" aria-hidden="true" />
+            </button>
+          )}
         </div>
       </div>
     </header>

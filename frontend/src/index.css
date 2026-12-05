@@ -1,57 +1,65 @@
-/* hallmark v2.0.0 · genre: atmospheric · scope: app-shell · tokens-first */
+/* Hallmark · shape: app screen · genre: atmospheric · theme: Spore (deal 2/3, seed cinevault-dark-mode-movie-discovery-a7fc·7083a045·2026-12-05·r0)
+ * nav: top bar with search · signature: cinema hero and genre-filtered poster grid with inline trailer modal · states: loading, empty, error, full · spore: head-torch
+ * axes: dark/roman-serif/warm · posture: committed · contrast: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P5 H5 E5 S4 R5 V4 · weakest: S, discovery grids risk looking generic; grounded in Spore head-torch darkroom with Young Serif display and restrained ochre signal */
 @import "tailwindcss";
+@import "./styles/tokens.css";
 
-:root {
-  --bg-canvas: #0b0c10;
-  --bg-surface: #12141b;
-  --bg-elevated: #1a1d27;
-  --bg-hover: #222634;
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-primary: #f4f5f7;
-  --text-secondary: #a1a7b5;
-  --text-muted: #6e7485;
-  --accent: #e5484d;
-  --accent-hover: #f2555a;
-  --accent-fg: #ffffff;
-  --success: #30a46c;
-  --warning: #f5a623;
-  --font-display: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
-  --font-body: "Inter", ui-sans-serif, system-ui, sans-serif;
-}
+*, *::before, *::after { box-sizing: border-box; }
+html, body { overflow-x: clip; }
+html { scrollbar-color: var(--color-muted) var(--color-paper); scroll-padding-top: var(--space-3xl); }
+body { margin: 0; background: var(--color-paper); color: var(--color-ink); font-family: var(--font-body); font-size: var(--text-md); line-height: 1.55; -webkit-font-smoothing: antialiased; caret-color: var(--color-accent); }
+::selection { background: color-mix(in oklab, var(--color-accent) 24%, transparent); color: var(--color-ink); }
+:focus-visible { outline: 2px solid var(--color-focus); outline-offset: 2px; transition: none; }
+a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: var(--display-weight, 400); font-synthesis: none; letter-spacing: var(--tracking-display); line-height: 1.06; overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
+h1 { max-width: 22ch; font-size: var(--text-display); }
+h2 { max-width: 30ch; font-size: var(--text-section); }
+h3 { max-width: 40ch; font-size: var(--text-title); line-height: 1.25; }
+p { margin: 0; text-wrap: pretty; }
+img, video { max-width: 100%; height: auto; display: block; }
+svg { display: block; }
+[hidden] { display: none !important; }
+button, input, select, textarea { font: inherit; }
+.container { width: 100%; max-width: var(--container); margin-inline: auto; padding-inline: var(--gutter); }
+.num { font-variant-numeric: tabular-nums; }
 
-html,
-body {
-  margin: 0;
-  padding: 0;
-  background-color: var(--bg-canvas);
-  color: var(--text-primary);
-  font-family: var(--font-body);
-  overflow-x: clip;
-  -webkit-font-smoothing: antialiased;
-}
+.cv-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 90%, transparent); backdrop-filter: blur(12px); border-bottom: var(--rule-hair) solid var(--color-rule); }
+.cv-nav-tab { min-height: 40px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid transparent; background: transparent; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.cv-nav-tab:hover { color: var(--color-ink); background: var(--color-paper-2); }
+.cv-nav-tab[data-active="true"] { color: var(--color-ink); background: var(--color-paper-3); border-color: var(--color-rule); }
 
-h1,
-h2,
-h3,
-.font-display {
-  font-family: var(--font-display);
-  overflow-wrap: break-word;
-  min-width: 0;
-}
+.cv-search-input { width: 100%; min-height: 40px; padding: var(--space-xs) var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); outline: 2px solid transparent; outline-offset: -3px; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.cv-search-input::placeholder { color: var(--color-muted); }
+.cv-search-input:hover { background: var(--color-paper-3); }
+.cv-search-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; border-color: var(--color-ink-2); }
 
-*:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  transition: none;
-}
+.cv-btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-xs); min-height: 44px; padding: 0 var(--space-lg); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule); font-size: var(--text-sm); font-weight: 600; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out); }
+.cv-btn:active:not(:disabled) { transform: translateY(1px); }
+.cv-btn:disabled { opacity: 0.55; cursor: not-allowed; }
+.cv-btn--primary { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+.cv-btn--primary:hover:not(:disabled) { background: var(--color-accent-2); border-color: var(--color-accent-2); }
+.cv-btn--secondary { background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink); }
+.cv-btn--secondary:hover:not(:disabled) { background: var(--color-paper-3); border-color: var(--color-ink-2); }
+
+.cv-chip { min-height: 36px; padding: var(--space-2xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.cv-chip:hover { background: var(--color-paper-3); color: var(--color-ink); }
+.cv-chip[data-active="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
+
+.cv-hero { position: relative; min-height: min(64dvh, 540px); display: flex; align-items: flex-end; background: var(--color-paper-2); color: var(--color-ink); border-bottom: var(--rule-hair) solid var(--color-rule); overflow: hidden; }
+.cv-hero-scrim { background: linear-gradient(90deg, var(--color-paper) 6%, color-mix(in oklab, var(--color-paper) 82%, transparent) 48%, color-mix(in oklab, var(--color-paper) 34%, transparent) 100%), linear-gradient(180deg, transparent 40%, var(--color-paper) 100%); }
+
+.cv-poster-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(176px, 100%), 1fr)); gap: var(--space-lg); }
+.cv-poster-card { display: flex; flex-direction: column; width: 100%; padding: 0; text-align: left; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink); overflow: hidden; cursor: pointer; transition: border-color var(--dur-micro) var(--ease-out), transform var(--dur-short) var(--ease-out); }
+.cv-poster-card:hover { border-color: var(--color-ink-2); transform: translateY(-2px); }
+.cv-poster-fallback { background: linear-gradient(160deg, var(--color-paper-2), var(--color-paper-3)); color: var(--color-muted); }
+
+.cv-skeleton { background: var(--color-paper-2); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-card); animation: cv-pulse 1.4s var(--ease-in-out) infinite; }
+@keyframes cv-pulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+
+.cv-dialog { width: calc(100% - 32px); max-width: 920px; max-height: 90dvh; margin: auto; padding: 0; border-radius: var(--radius-card); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink); overflow-y: auto; }
+.cv-dialog::backdrop { background: color-mix(in oklab, var(--color-paper) 82%, transparent); backdrop-filter: blur(6px); }
 
 @media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-  }
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
 }

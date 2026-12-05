@@ -1,15 +1,15 @@
 export function Footer() {
   return (
     <footer
-      className="mt-auto border-t px-6 py-8 text-sm"
+      className="mt-auto border-t py-8 text-sm"
       style={{
-        backgroundColor: "var(--bg-surface)",
-        borderColor: "var(--border-subtle)",
-        color: "var(--text-secondary)",
+        backgroundColor: "var(--color-paper-2)",
+        borderColor: "var(--color-rule)",
+        color: "var(--color-muted)",
       }}
     >
-      <div className="mx-auto flex max-w-7xl flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
-        <span className="font-display font-semibold" style={{ color: "var(--text-primary)" }}>
+      <div className="container flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+        <span className="font-display text-base" style={{ color: "var(--color-ink)" }}>
           CineVault
         </span>
         <p className="m-0">
