@@ -1,13 +1,15 @@
 import { useState } from "react";
 import { Film, Star, Tv } from "lucide-react";
 import type { MediaItem } from "../lib/api";
+import type { WatchStatus } from "../lib/watchlist";
 
 interface PosterCardProps {
   item: MediaItem;
+  watchStatus?: WatchStatus;
   onSelect: (item: MediaItem) => void;
 }
 
-export function PosterCard({ item, onSelect }: PosterCardProps) {
+export function PosterCard({ item, watchStatus, onSelect }: PosterCardProps) {
   const [imgFailed, setImgFailed] = useState(false);
   const showPlaceholder = !item.poster_url || imgFailed;
   const ratingText = item.vote_average > 0 ? item.vote_average.toFixed(1) : "NR";
@@ -38,6 +40,28 @@ export function PosterCard({ item, onSelect }: PosterCardProps) {
             className="h-full w-full object-cover"
           />
         )}
+
+        {watchStatus && (
+          <span
+            className="absolute right-2 top-2 rounded-full border px-2.5 py-0.5 text-xs font-medium"
+            style={{
+              backgroundColor:
+                watchStatus === "watched"
+                  ? "var(--color-accent)"
+                  : "var(--color-paper)",
+              borderColor:
+                watchStatus === "watched"
+                  ? "var(--color-accent)"
+                  : "var(--color-rule)",
+              color:
+                watchStatus === "watched"
+                  ? "var(--color-accent-ink)"
+                  : "var(--color-ink)",
+            }}
+          >
+            {watchStatus === "watched" ? "Watched" : "Saved"}
+          </span>
+        )}
       </div>
 
       <div className="flex flex-1 flex-col justify-between gap-2 p-3.5">
@@ -49,9 +73,7 @@ export function PosterCard({ item, onSelect }: PosterCardProps) {
           className="flex items-center justify-between gap-2 text-xs"
           style={{ color: "var(--color-muted)" }}
         >
-          <span className="num">
-            {item.release_year ?? "TBA"}
-          </span>
+          <span className="num">{item.release_year ?? "TBA"}</span>
 
           <div className="flex items-center gap-2">
             <span>{item.media_type === "tv" ? "TV" : "Movie"}</span>

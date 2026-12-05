@@ -1,5 +1,6 @@
 import { AlertCircle, RefreshCw } from "lucide-react";
-import type { MediaItem } from "../lib/api";
+import type { MediaItem, MediaType } from "../lib/api";
+import type { WatchStatus } from "../lib/watchlist";
 import { PosterCard } from "./PosterCard";
 
 interface MediaGridProps {
@@ -12,6 +13,7 @@ interface MediaGridProps {
   emptyMessage?: string;
   onReset?: () => void;
   resetLabel?: string;
+  getWatchStatus?: (mediaType: MediaType, id: number) => WatchStatus | undefined;
   onSelectItem: (item: MediaItem) => void;
 }
 
@@ -25,6 +27,7 @@ export function MediaGrid({
   emptyMessage = "Nothing matched the current view.",
   onReset,
   resetLabel = "Reset filter",
+  getWatchStatus,
   onSelectItem,
 }: MediaGridProps) {
   return (
@@ -102,6 +105,7 @@ export function MediaGrid({
             <PosterCard
               key={`${item.media_type}-${item.id}`}
               item={item}
+              watchStatus={getWatchStatus?.(item.media_type, item.id)}
               onSelect={onSelectItem}
             />
           ))}

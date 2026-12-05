@@ -5,6 +5,7 @@ interface HeaderProps {
   onTabChange: (tab: "browse" | "watchlist") => void;
   searchQuery: string;
   onSearchChange: (value: string) => void;
+  watchlistCount: number;
 }
 
 export function Header({
@@ -12,6 +13,7 @@ export function Header({
   onTabChange,
   searchQuery,
   onSearchChange,
+  watchlistCount,
 }: HeaderProps) {
   return (
     <header className="cv-header">
@@ -43,7 +45,16 @@ export function Header({
                 onClick={() => onTabChange(tab)}
                 className="cv-nav-tab"
               >
-                {tab === "browse" ? "Browse" : "My Watchlist"}
+                {tab === "browse" ? (
+                  "Browse"
+                ) : (
+                  <span className="inline-flex items-center gap-1.5">
+                    <span>My Watchlist</span>
+                    {watchlistCount > 0 && (
+                      <span className="num text-xs opacity-80">({watchlistCount})</span>
+                    )}
+                  </span>
+                )}
               </button>
             ))}
           </nav>
@@ -68,7 +79,7 @@ export function Header({
               type="button"
               onClick={() => onSearchChange("")}
               aria-label="Clear search"
-              className="absolute right-2.5 top-1/2 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent cursor-pointer"
+              className="absolute right-1.5 top-1/2 flex h-9 w-9 -translate-y-1/2 items-center justify-center rounded-full border-0 bg-transparent cursor-pointer"
               style={{ color: "var(--color-muted)" }}
             >
               <X className="h-4 w-4" aria-hidden="true" />

@@ -25,11 +25,11 @@
 
 ### Watchlist & Quality Gates
 
-- [ ] **WLST-01**: `frontend/src/lib/watchlist.ts` manages `localStorage` persistence keyed by composite `(media_type, id)` with defensive `JSON.parse`/schema recovery and `QuotaExceededError` handling
-- [ ] **WLST-02**: User can add/remove items and toggle `"To Watch"` / `"Watched"` status from both Detail Modal and Watchlist view (marking an unsaved item as Watched adds it as `"watched"`)
-- [ ] **WLST-03**: Dedicated "My Watchlist" tab displays saved items from `localStorage`, filterable by "All", "To Watch", and "Watched", with empty-state guidance
-- [ ] **QUAL-01**: All React components remain modular and under 200 lines per file, polished and audited via `/hallmark`, with TMDB footer attribution `"This product uses the TMDB API but is not endorsed or certified by TMDB."`
-- [ ] **QUAL-02**: End-to-end verification passes all `SPEC.md` acceptance criteria with zero browser console errors and zero unhandled FastAPI tracebacks
+- [x] **WLST-01**: `frontend/src/lib/watchlist.ts` manages `localStorage` persistence keyed by composite `(media_type, id)` with defensive `JSON.parse`/schema recovery and `QuotaExceededError` handling
+- [x] **WLST-02**: User can add/remove items and toggle `"To Watch"` / `"Watched"` status from both Detail Modal and Watchlist view (marking an unsaved item as Watched adds it as `"watched"`)
+- [x] **WLST-03**: Dedicated "My Watchlist" tab displays saved items from `localStorage`, filterable by "All", "To Watch", and "Watched", with empty-state guidance
+- [x] **QUAL-01**: All React components remain modular and under 200 lines per file, polished and audited via `/hallmark`, with TMDB footer attribution `"This product uses the TMDB API but is not endorsed or certified by TMDB."`
+- [ ] **QUAL-02**: End-to-end verification passes all `SPEC.md` acceptance checks with zero browser console errors and zero unhandled FastAPI tracebacks
 
 ## v2 Requirements
 
@@ -67,11 +67,11 @@
 | DISC-04 | Phase 2 | Complete |
 | DISC-05 | Phase 2 | Complete |
 | DISC-06 | Phase 2 | Complete |
-| WLST-01 | Phase 3 | Pending |
-| WLST-02 | Phase 3 | Pending |
-| WLST-03 | Phase 3 | Pending |
-| QUAL-01 | Phase 3 | Pending |
-| QUAL-02 | Phase 3 | Pending |
+| WLST-01 | Phase 3 | Complete |
+| WLST-02 | Phase 3 | Complete |
+| WLST-03 | Phase 3 | Complete |
+| QUAL-01 | Phase 3 | Complete |
+| QUAL-02 | Phase 3 | Blocked (interactive browser MCP tools disabled) |
 
 **Coverage:**
 - v1 requirements: 17 total

@@ -1,81 +1,59 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { AlertCircle, Clock, RefreshCw, Star, X } from "lucide-react";
-import { ApiError, fetchMediaDetails, type MediaDetails, type MediaType } from "../lib/api";
+import { useMediaDetails } from "../hooks/useMediaDetails";
+import type { MediaItem, MediaType } from "../lib/api";
+import type { WatchlistItem } from "../lib/watchlist";
 import { CastGrid } from "./CastGrid";
 import { TrailerPlayer } from "./TrailerPlayer";
+import { WatchlistControls } from "./WatchlistControls";
 
 export interface ModalTarget {
-  id: number;
-  media_type: MediaType;
-  title: string;
+  item: MediaItem;
   autoPlayTrailer?: boolean;
 }
 
 interface DetailModalProps {
   target: ModalTarget | null;
   onClose: () => void;
+  getWatchlistEntry: (mediaType: MediaType, id: number) => WatchlistItem | undefined;
+  onToggleWatchlist: (item: MediaItem) => void;
+  onToggleWatched: (item: MediaItem) => void;
 }
 
-export function DetailModal({ target, onClose }: DetailModalProps) {
+export function DetailModal({
+  target,
+  onClose,
+  getWatchlistEntry,
+  onToggleWatchlist,
+  onToggleWatched,
+}: DetailModalProps) {
   const dialogRef = useRef<HTMLDialogElement | null>(null);
-  const [details, setDetails] = useState<MediaDetails | null>(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-  const [attempt, setAttempt] = useState(0);
-
-  const loadDetails = useCallback((current: ModalTarget, signal: AbortSignal) => {
-    setLoading(true);
-    setError(null);
-    setDetails(null);
-
-    fetchMediaDetails(current.media_type, current.id, signal)
-      .then((data) => {
-        setDetails(data);
-        setLoading(false);
-      })
-      .catch((err: unknown) => {
-        if (err instanceof DOMException && err.name === "AbortError") {
-          return;
-        }
-        setError(err instanceof ApiError ? err.message : "Could not load details from backend.");
-        setLoading(false);
-      });
-  }, []);
+  const { details, loading, error, retry } = useMediaDetails(target?.item ?? null);
 
   useEffect(() => {
     const dialog = dialogRef.current;
     if (!dialog) {
       return;
     }
-
     if (target) {
       if (!dialog.open) {
         dialog.showModal();
       }
       document.body.style.overflow = "hidden";
-      const controller = new AbortController();
-      loadDetails(target, controller.signal);
       return () => {
-        controller.abort();
         document.body.style.overflow = "";
       };
     }
-
     if (dialog.open) {
       dialog.close();
     }
     document.body.style.overflow = "";
-    setDetails(null);
-    setError(null);
-  }, [target, attempt, loadDetails]);
-
-  const handleBackdropClick = (event: React.MouseEvent<HTMLDialogElement>) => {
-    if (event.target === dialogRef.current) {
-      onClose();
-    }
-  };
+  }, [target]);
 
   const ratingText = details && details.vote_average > 0 ? details.vote_average.toFixed(1) : "NR";
+  const currentEntry = target
+    ? getWatchlistEntry(target.item.media_type, target.item.id)
+    : undefined;
 
   return (
     <dialog
@@ -85,7 +63,11 @@ export function DetailModal({ target, onClose }: DetailModalProps) {
         e.preventDefault();
         onClose();
       }}
-      onClick={handleBackdropClick}
+      onClick={(e) => {
+        if (e.target === dialogRef.current) {
+          onClose();
+        }
+      }}
       className="cv-dialog"
     >
       {target && (
@@ -93,7 +75,7 @@ export function DetailModal({ target, onClose }: DetailModalProps) {
           <div className="flex items-start justify-between gap-4">
             <div className="space-y-2">
               <h2 id="modal-title" style={{ color: "var(--color-ink)" }}>
-                {details?.title ?? target.title}
+                {details?.title ?? target.item.title}
               </h2>
               {details && (
                 <div className="flex flex-wrap items-center gap-3 text-sm" style={{ color: "var(--color-muted)" }}>
@@ -128,6 +110,13 @@ export function DetailModal({ target, onClose }: DetailModalProps) {
             </button>
           </div>
 
+          <WatchlistControls
+            item={target.item}
+            entry={currentEntry}
+            onToggleWatchlist={onToggleWatchlist}
+            onToggleWatched={onToggleWatched}
+          />
+
           {loading && (
             <div className="space-y-4">
               <div className="cv-skeleton aspect-video w-full" />
@@ -144,7 +133,7 @@ export function DetailModal({ target, onClose }: DetailModalProps) {
                 <AlertCircle className="h-5 w-5 shrink-0" style={{ color: "var(--color-error)" }} aria-hidden="true" />
                 <p className="text-sm" style={{ color: "var(--color-ink-2)" }}>{error}</p>
               </div>
-              <button type="button" onClick={() => setAttempt((n) => n + 1)} className="cv-btn cv-btn--secondary">
+              <button type="button" onClick={retry} className="cv-btn cv-btn--secondary">
                 <RefreshCw className="h-4 w-4" aria-hidden="true" />
                 <span>Retry</span>
               </button>

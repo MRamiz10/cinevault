@@ -25,11 +25,11 @@ button, input, select, textarea { font: inherit; }
 .num { font-variant-numeric: tabular-nums; }
 
 .cv-header { position: sticky; top: 0; z-index: var(--z-sticky-nav); background: color-mix(in oklab, var(--color-paper) 90%, transparent); backdrop-filter: blur(12px); border-bottom: var(--rule-hair) solid var(--color-rule); }
-.cv-nav-tab { min-height: 40px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid transparent; background: transparent; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.cv-nav-tab { min-height: 44px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid transparent; background: transparent; color: var(--color-muted); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 .cv-nav-tab:hover { color: var(--color-ink); background: var(--color-paper-2); }
 .cv-nav-tab[data-active="true"] { color: var(--color-ink); background: var(--color-paper-3); border-color: var(--color-rule); }
 
-.cv-search-input { width: 100%; min-height: 40px; padding: var(--space-xs) var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); outline: 2px solid transparent; outline-offset: -3px; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
+.cv-search-input { width: 100%; min-height: 44px; padding: var(--space-xs) var(--space-xl); border: var(--rule-hair) solid var(--color-rule); border-radius: var(--radius-pill); background: var(--color-paper-2); color: var(--color-ink); font-size: var(--text-sm); outline: 2px solid transparent; outline-offset: -3px; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out); }
 .cv-search-input::placeholder { color: var(--color-muted); }
 .cv-search-input:hover { background: var(--color-paper-3); }
 .cv-search-input:focus-visible { outline: 2px solid var(--color-focus); outline-offset: -3px; border-color: var(--color-ink-2); }
@@ -42,7 +42,7 @@ button, input, select, textarea { font: inherit; }
 .cv-btn--secondary { background: var(--color-paper-2); border-color: var(--color-rule); color: var(--color-ink); }
 .cv-btn--secondary:hover:not(:disabled) { background: var(--color-paper-3); border-color: var(--color-ink-2); }
 
-.cv-chip { min-height: 36px; padding: var(--space-2xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
+.cv-chip { min-height: 40px; padding: var(--space-xs) var(--space-md); border-radius: var(--radius-pill); border: var(--rule-hair) solid var(--color-rule); background: var(--color-paper-2); color: var(--color-ink-2); font-size: var(--text-sm); font-weight: 500; white-space: nowrap; cursor: pointer; transition: background-color var(--dur-micro) var(--ease-out), border-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out); }
 .cv-chip:hover { background: var(--color-paper-3); color: var(--color-ink); }
 .cv-chip[data-active="true"] { background: var(--color-accent); border-color: var(--color-accent); color: var(--color-accent-ink); }
 

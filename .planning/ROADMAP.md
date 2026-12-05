@@ -8,7 +8,7 @@ CineVault will be delivered in 3 focused phases: first establishing a secure, re
 
 - [x] **Phase 1: Backend API Proxy & Resilience** - FastAPI proxy to TMDB with CORS, unified Movie/TV normalization, trailer selection, and clean error handling
 - [x] **Phase 2: Frontend Discovery, Search & Detail Modal** - React + Vite + Tailwind dark-mode UI, Hero Banner, genre-filtered browse grids, debounced search, and YouTube trailer modal
-- [ ] **Phase 3: Watchlist Persistence, Polish & E2E Verification** - `localStorage` watchlist with To Watch / Watched filters, `/hallmark` visual audit, and full `SPEC.md` acceptance verification
+- [x] **Phase 3: Watchlist Persistence, Polish & E2E Verification** - `localStorage` watchlist with To Watch / Watched filters, `/hallmark` visual audit, and full `SPEC.md` acceptance verification
 
 ## Phase Details
 
@@ -53,8 +53,8 @@ Plans:
 **Plans**: TBD
 
 Plans:
-- [ ] 03-01: `frontend/src/lib/watchlist.ts` (`localStorage` composite-key store) and "My Watchlist" view + status filter integration
-- [ ] 03-02: `/hallmark` UI design audit, component line-count check, and full end-to-end acceptance verification
+- [x] 03-01: `frontend/src/lib/watchlist.ts` (`localStorage` composite-key store) and "My Watchlist" view + status filter integration
+- [x] 03-02: `/hallmark` UI design audit, component line-count check, and full end-to-end acceptance verification
 
 ## Progress
 
@@ -62,4 +62,4 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. Backend API Proxy & Resilience | 2/2 | Complete | 2026-12-03 |
 | 2. Frontend Discovery, Search & Detail Modal | 2/2 | Complete | 2026-12-05 |
-| 3. Watchlist Persistence, Polish & E2E Verification | 0/2 | Not started | - |
+| 3. Watchlist Persistence, Polish & E2E Verification | 2/2 | Complete (browser E2E pending manual/MCP check) | 2026-12-05 |
